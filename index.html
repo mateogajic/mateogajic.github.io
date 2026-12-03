@@ -338,12 +338,21 @@ a{color:inherit}
 .btn.primary:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
 .facts{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:0 40px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:40px clamp(32px,6vw,96px);border-top:1px solid var(--line);padding-top:28px;max-width:1100px;
 }
-.fact{padding:18px 0;border-bottom:1px solid var(--line)}
-.fact dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:6px}
+@media (max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+.fgroup-h{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-bottom:16px}
+.fact{padding:0 0 16px}
+.fact:last-child{padding-bottom:0}
+.fact dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:4px}
 .fact dd{font-size:15.5px}
+/* linked groups: a line joins the items, a dot marks each step (filled = current / outcome) */
+.ftrack{position:relative;padding-left:24px}
+.ftrack::before{content:"";position:absolute;left:4px;top:6px;bottom:22px;width:1px;background:var(--line)}
+.ftrack .fact{position:relative}
+.ftrack .fact::before{content:"";position:absolute;left:-24px;top:3px;width:9px;height:9px;border-radius:50%;border:1px solid var(--muted);background:var(--bg);transition:background-color .9s ease}
+.ftrack .fact.key::before{background:var(--accent);border-color:var(--accent)}
 .foot{
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   font-family:var(--mono);font-size:12px;color:var(--muted);
@@ -639,19 +648,38 @@ a{color:inherit}
     <a class="btn ghost" href="https://es.linkedin.com/in/mateo-gajic-sales-49513a261/en">LinkedIn ↗</a>
     <a class="btn ghost" href="https://github.com/mateogajic">GitHub ↗</a>
   </div>
-  <dl class="facts rv">
-    <div class="fact"><dt>Education</dt><dd>BSc Engineering Physics, UPV (2022–2026) · Weighted average: 7.938/10</dd></div>
-    <div class="fact"><dt>Current</dt><dd>Master’s Degree in Quantum Information and Photonics (MUQIP), UPV — currently enrolled</dd></div>
-    <div class="fact"><dt>Thesis</dt><dd>Bragg structures for GaSb/AlGaSb single-photon emission in the telecom C-band · NTC internship, Apr–Sep 2026 · defended Sep 2026</dd></div>
-    <div class="fact"><dt>Result</dt><dd>Simulated extraction efficiency: 2% → 51.04% with a bullseye + DBR design · not fabricated</dd></div>
-    <div class="fact"><dt>Lab</dt><dd>Tunable lasers, fiber coupling, photodetectors, OSA/ESA, oscilloscopes</dd></div>
-    <div class="fact"><dt>Simulation</dt><dd>RSoft FullWave (FDTD), COMSOL, Tidy3D</dd></div>
-    <div class="fact"><dt>Code</dt><dd>Python (signal processing &amp; Q-factor extraction), MATLAB, CERN ROOT, C (basic)</dd></div>
-    <div class="fact"><dt>Extras</dt><dd>CERN ROOT users’ workshop (attended &amp; presented)</dd></div>
-    <div class="fact"><dt>Languages</dt><dd>Spanish (native) · English (fluent; Cambridge B2 First) · French (intermediate)</dd></div>
-    <div class="fact"><dt>Base</dt><dd>Valencia, ES → open to Eindhoven · Leuven · Geneva · Munich</dd></div>
-    <div class="fact"><dt>Contact</dt><dd><a href="mailto:mateogajic@icloud.com">mateogajic@icloud.com</a></dd></div>
-  </dl>
+  <div class="facts rv">
+    <div class="fgroup">
+      <p class="fgroup-h">Studies</p>
+      <dl class="ftrack">
+        <div class="fact key"><dt>Now · MSc</dt><dd>Master’s Degree in Quantum Information and Photonics (MUQIP), UPV — currently enrolled</dd></div>
+        <div class="fact"><dt>2022–2026 · BSc</dt><dd>Engineering Physics, UPV · Weighted average: 7.938/10</dd></div>
+      </dl>
+    </div>
+    <div class="fgroup">
+      <p class="fgroup-h">Bachelor’s thesis</p>
+      <dl class="ftrack">
+        <div class="fact"><dt>Topic</dt><dd>Bragg structures for GaSb/AlGaSb single-photon emission in the telecom C-band · NTC internship, Apr–Sep 2026 · defended Sep 2026</dd></div>
+        <div class="fact key"><dt>Result</dt><dd>Simulated extraction efficiency: 2% → 51.04% with a bullseye + DBR design · not fabricated</dd></div>
+      </dl>
+    </div>
+    <div class="fgroup">
+      <p class="fgroup-h">Toolkit</p>
+      <dl>
+        <div class="fact"><dt>Lab</dt><dd>Tunable lasers, fiber coupling, photodetectors, OSA/ESA, oscilloscopes</dd></div>
+        <div class="fact"><dt>Simulation</dt><dd>RSoft FullWave (FDTD), COMSOL, Tidy3D</dd></div>
+        <div class="fact"><dt>Code</dt><dd>Python (signal processing &amp; Q-factor extraction), MATLAB, CERN ROOT, C (basic) · CERN ROOT users’ workshop (attended &amp; presented)</dd></div>
+      </dl>
+    </div>
+    <div class="fgroup">
+      <p class="fgroup-h">Practical</p>
+      <dl>
+        <div class="fact"><dt>Languages</dt><dd>Spanish (native) · English (fluent; Cambridge B2 First) · French (intermediate)</dd></div>
+        <div class="fact"><dt>Base</dt><dd>Valencia, ES · open to relocating across Europe, especially Eindhoven · Leuven · Geneva</dd></div>
+        <div class="fact"><dt>Contact</dt><dd><a href="mailto:mateogajic@icloud.com">mateogajic@icloud.com</a></dd></div>
+      </dl>
+    </div>
+  </div>
   <div class="foot">
     <span>© 2026 Mateo Gajic Sales</span>
     <span>hand-built · one photon was harmed in the making of this page (it was measured)</span>
